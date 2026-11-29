@@ -1,7 +1,7 @@
 {
  "generated_from": "health_performance_clean.csv, quarter 2024 Q4",
  "model": "Ridge",
- "note": "Synthetic data. Model only slightly beats persistence; use as a rough planning aid.",
+ "note": "Synthetic historical demonstration from 2024 Q4 for 2025 Q1. Ridge slightly beat persistence on the single holdout but underperformed it on walk-forward RMSE. Not a current forecast.",
  "risk_band_rule": "normal <=75, elevated 75-85, high >85 (predicted ICU occupancy %)",
  "predictions": [
   {

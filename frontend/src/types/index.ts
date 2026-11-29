@@ -1,4 +1,4 @@
-export type PageKey = 'overview' | 'resilience' | 'capacity' | 'comparison' | 'predictions' | 'insights'
+export type PageKey = 'overview' | 'resilience' | 'capacity' | 'comparison' | 'predictions' | 'insights' | 'realdata'
 export interface HealthRow {
   country_name: string; system_name: string; year_quarter: string; year: number; quarter: number; pandemic_phase: string
   icu_occupancy_pct: number; ed_4hr_pct: number; elective_wait_weeks: number; beds_per_1000: number
@@ -16,4 +16,16 @@ export interface ApiRoot {
   success: boolean
   message: string
   data: { service: string; environment: string; docs: string; openapi: string; health: string }
+}
+export interface CountryIndicator {
+  iso3: string; country_name: string; year: number; indicator_code: string; indicator_name: string
+  value: number; unit: string; frequency: 'annual'; source: string; observation_status: string | null
+}
+export interface CountryIndicatorsResponse {
+  success: boolean; message: string
+  data: { dataset_id: string; classification: 'real-world country indicators'; frequency: 'annual'
+    source_metadata: { source: string; retrieved_at_utc: string | null; license: string | null; manifest: string }
+    coverage: { period: string; country_count_in_snapshot: number | null }
+    filters: { iso3: string | null; indicator_code: string | null; start_year: number; end_year: number }
+    count: number; items: CountryIndicator[] }
 }

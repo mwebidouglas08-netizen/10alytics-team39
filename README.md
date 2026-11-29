@@ -1,78 +1,59 @@
-# Member 1 – Data & ML: ICU occupancy
+# HealthPulse AI
 
-Predicts a region's **ICU occupancy % in the next quarter** from the current quarter's health-system indicators, and stress-tests how many regions would be strained by a repeat of 2020-21.
+HealthPulse AI is a healthcare analytics and decision-support demonstration for the 10Alytics Global Hackathon 2026. It combines a React dashboard, a FastAPI service scaffold, and an explicitly synthetic quarterly demonstration dataset. It is not a clinical system.
 
-*Synthetic data: fictional health systems, simulated for this scenario.*
+## Project status
 
-## Files
-| File | What it is |
-|---|---|
-| `ICU_model_colab.ipynb` | Main pipeline: clean, EDA, model, save. Run in Google Colab |
-| `icu_pipeline.py` | Same pipeline as a script |
-| `ICU_extras_colab.ipynb`, `walkforward_surge.py` | Walk-forward validation and surge stress test |
-| `health_performance_clean.csv` | Cleaned, merged data (5,936 rows: 212 regions × 28 quarters) |
-| `icu_model.joblib` | Saved Ridge model plus its feature list |
-| `metrics.json`, `extras_metrics.json` | Scores and findings |
-| `surge_stress_test_by_region.csv` | Stress-test result for each region |
-| `*.png` | Charts for the report |
+- The frontend contains six synthetic operational views plus a separate real-world Country Indicators view.
+- The FastAPI application exposes service metadata, health checks, dataset metadata and the World Bank country-indicator endpoint. Synthetic-panel analytics and prediction routes are not implemented.
+- The regional operational dataset is synthetic: 5,936 quarterly observations for 212 fictional systems carrying 32 country labels from 2018 Q1 through 2024 Q4.
+- The saved Q1 2025 prediction output is a historical demonstration snapshot, not a current forecast.
+- Real-world country indicators are a separate annual data mode; synthetic regional values are never represented as country observations.
 
-## How to run
-**Colab (recommended):** upload a notebook, choose Runtime → Run all, and upload the files it asks for. The main notebook needs the four source CSVs (`country`, `date`, `health_system`, `fact_health_performance`). The extras notebook needs `health_performance_clean.csv`.
+## Run locally
 
-**Locally:** create `data/raw/` with the four CSVs, run `pip install pandas numpy scikit-learn matplotlib joblib`, then `python icu_pipeline.py`.
+Backend (Python 3.12+):
 
-## Use the model
-```python
-import joblib
-bundle = joblib.load("icu_model.joblib")
-model, features = bundle["model"], bundle["features"]
-pred = model.predict(X[features])   # X needs exactly these 40 columns
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn app.main:app --reload
 ```
 
-## Method
-- **Target:** ICU occupancy % in the next quarter, per region.
-- **Split:** by time, never random. Train on predictors up to 2021 Q3; test from 2021 Q4.
-- **Models compared:** persistence baseline (next = current), Ridge, Random Forest, Gradient Boosting.
+Frontend (Node.js 20+):
 
-## Results
-**Single split (test from 2021 Q4):**
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env
+npm run dev
+```
 
-| Model | MAE (pp) | RMSE (pp) | R² |
-|---|---|---|---|
-| Persistence | 3.35 | 4.24 | 0.66 |
-| Ridge (saved) | 3.11 | 3.89 | 0.71 |
-| Random Forest | 3.93 | 5.09 | 0.51 |
-| Gradient Boosting | 3.82 | 4.89 | 0.55 |
+Rebuild versioned real-data snapshots and rerun the walk-forward comparison from the repository root:
 
-**Walk-forward validation (18 forecast quarters, 2020 Q3 to 2024 Q4), a fairer test:**
+```powershell
+.\.venv\Scripts\Activate.ps1
+python scripts/download_world_bank.py
+python scripts/download_who_weekly.py
+python scripts/evaluate_forecasts.py
+python scripts/validate_ridge_snapshot.py
+python -m pytest -q
+```
 
-| Model | Mean RMSE (pp) |
-|---|---|
-| Persistence | 4.49 |
-| Random Forest | 4.41 |
-| Gradient Boosting | 4.45 |
-| Ridge (saved) | 5.37 |
+Set `VITE_API_BASE_URL` in `frontend/.env` when the API is not at `http://localhost:8000`.
 
-Walk-forward, **Ridge does not reliably beat the baseline** and misses the pandemic surge badly. The tree models are only marginally better than persistence overall. Treat the models as adding little over this quarter's occupancy.
+## Documentation
 
-## Surge stress test
-Each region's own observed 2020-21 shock is added to its 2024 Q4 occupancy (a scenario, not a forecast; capped at 100%).
+- [Frontend guide](frontend/README.md)
+- [Architecture and integration status](ARCHITECTURE.md)
+- [API contract and implemented endpoints](API_DOCUMENTATION.md)
+- [Data sources](DATA_SOURCES.md)
+- [Data methodology and limitations](DATA_METHODOLOGY.md)
+- [ML evaluation](ML_EVALUATION.md)
+- [Project brief](PROJECT_BRIEF.md)
 
-| Scenario | Mean ICU | Regions at 85%+ | 90%+ |
-|---|---|---|---|
-| Today (2024 Q4) | 72.0% | 0 | 0 |
-| Repeat of average acute shock | 81.5% | 67 | 14 |
-| Repeat of worst quarter | 85.6% | 120 | 57 |
+## Safety and interpretation
 
-## Key findings
-- ICU occupancy averages about 72% before the pandemic and peaks at 84.4% in 2021 Q1.
-- The acute phase (2020 Q2 to 2021 Q3) runs 9.5 percentage points above pre-pandemic (2018 Q1 to 2020 Q1).
-- Respiratory illness is the strongest correlate of ICU occupancy (r = 0.59).
-
-## Limitations
-- The models add little over carrying this quarter's value forward.
-- The test period is mostly calm post-pandemic quarters.
-- The dataset has no supply or waste columns, and the workforce table was not available.
-
-- | `country_strain_recovery.csv`, `region_strain_recovery.csv`, `country_efficiency.csv`, `spending_wait_los_links.csv` | Strain, recovery, efficiency and link results |
-| `analytics_summary.json`, `recommendations_by_band.json` | Ready-made content for the backend analytics endpoints and the frontend alerts screen |
+The dashboard supports exploratory operational analysis only. Synthetic operational values are not observed health-system facts. National World Bank indicators are annual and country-level, so they cannot be joined to fictional quarterly regions or used as ICU occupancy inputs. Correlations do not establish causality. ICU staffing denominators, reliable workforce availability, and a model-backed current forecast are not available in this repository.

@@ -1,0 +1,40 @@
+{
+  "source": "WHO COVID-19 dashboard downloadable statistical release",
+  "source_page": "https://data.who.int/dashboards/covid19/data",
+  "download_url": "https://srhdpeuwpubsa.blob.core.windows.net/whdh/COVID/WHO-COVID-19-global-hosp-icu-data.csv",
+  "retrieved_at_utc": "2026-11-29T11:35:29+00:00",
+  "license": "WHO data.who.int terms generally CC BY 4.0; third-party contributions may have separate terms",
+  "raw_file": "data/raw/who/WHO-COVID-19-global-hosp-icu-data.csv",
+  "raw_sha256": "872add2b179628e35e7f6dcbf147f01436bd4ada7b0fcfeb81ad0ac00b7fc666",
+  "processed_file": "data/processed/who_covid_weekly_admissions.csv",
+  "source_rows": 85920,
+  "countries_areas_territories": 240,
+  "observation_period": {
+    "start": "2020-01-05",
+    "end": "2026-11-08"
+  },
+  "non_null_observations_by_source_field": {
+    "Covid_new_hospitalizations_last_7days": 19898,
+    "Covid_new_icu_admissions_last_7days": 13199,
+    "Covid_new_hospitalizations_last_28days": 21674,
+    "Covid_new_icu_admissions_last_28days": 14924
+  },
+  "countries_areas_territories_with_any_7day_icu_admission_value": 154,
+  "median_longest_consecutive_7day_icu_admission_run_through_2024_weeks": 12.0,
+  "maximum_consecutive_7day_icu_admission_run_through_2024_weeks": 254,
+  "countries_with_at_least_52_consecutive_weekly_icu_admission_values_through_2024": 54,
+  "source_field_mapping": {
+    "Date_reported": "week_start; WHO documentation says admissions data represent date of admission",
+    "Covid_new_hospitalizations_last_7days": "new COVID-19 hospitalizations in preceding 7 days (reported count)",
+    "Covid_new_icu_admissions_last_7days": "new COVID-19 ICU admissions in preceding 7 days (admissions, not occupancy)",
+    "Covid_new_hospitalizations_last_28days": "new COVID-19 hospitalizations in preceding 28 days",
+    "Covid_new_icu_admissions_last_28days": "new COVID-19 ICU admissions in preceding 28 days"
+  },
+  "limitations": [
+    "Reporting completeness varies by country and over time",
+    "Definitions and data sources can change",
+    "WHO warns some admissions may be incidental",
+    "Admissions are not occupancy or staffed-bed capacity",
+    "Long gaps remain; continuous coverage threshold is not evidence of representativeness"
+  ]
+}

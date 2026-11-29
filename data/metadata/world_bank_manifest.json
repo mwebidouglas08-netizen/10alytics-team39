@@ -1,0 +1,68 @@
+{
+  "source": "World Bank World Development Indicators (WDI) API v2",
+  "api_documentation": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+  "terms_of_use": "https://data.worldbank.org/summary-terms-of-use",
+  "retrieved_at_utc": "2026-11-29T11:11:17+00:00",
+  "observation_period": "2018-2024",
+  "classification": "real-world country-level annual indicators",
+  "license": "Generally CC BY 4.0 with required attribution; check source and indicator-specific terms",
+  "indicators": {
+    "SH.XPD.CHEX.PP.CD": {
+      "name": "Current health expenditure per capita, PPP",
+      "unit": "current international dollars per person",
+      "frequency": "annual",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.PP.CD?date=2018%3A2024&format=json&per_page=20000",
+      "records_received": 1862,
+      "country_observations_kept": 1443,
+      "raw_file": "data/raw/world_bank/SH.XPD.CHEX.PP.CD_2018_2024.json"
+    },
+    "SH.XPD.CHEX.PC.CD": {
+      "name": "Current health expenditure per capita",
+      "unit": "current US dollars per person",
+      "frequency": "annual",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.PC.CD?date=2018%3A2024&format=json&per_page=20000",
+      "records_received": 1862,
+      "country_observations_kept": 1441,
+      "raw_file": "data/raw/world_bank/SH.XPD.CHEX.PC.CD_2018_2024.json"
+    },
+    "SH.MED.BEDS.ZS": {
+      "name": "Hospital beds",
+      "unit": "per 1,000 people",
+      "frequency": "annual",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.BEDS.ZS?date=2018%3A2024&format=json&per_page=20000",
+      "records_received": 1862,
+      "country_observations_kept": 855,
+      "raw_file": "data/raw/world_bank/SH.MED.BEDS.ZS_2018_2024.json"
+    },
+    "SH.MED.PHYS.ZS": {
+      "name": "Physicians",
+      "unit": "per 1,000 people",
+      "frequency": "annual",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.PHYS.ZS?date=2018%3A2024&format=json&per_page=20000",
+      "records_received": 1862,
+      "country_observations_kept": 777,
+      "raw_file": "data/raw/world_bank/SH.MED.PHYS.ZS_2018_2024.json"
+    },
+    "SH.MED.NUMW.P3": {
+      "name": "Nurses and midwives",
+      "unit": "per 1,000 people",
+      "frequency": "annual",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/SH.MED.NUMW.P3?date=2018%3A2024&format=json&per_page=20000",
+      "records_received": 1862,
+      "country_observations_kept": 798,
+      "raw_file": "data/raw/world_bank/SH.MED.NUMW.P3_2018_2024.json"
+    },
+    "SH.XPD.CHEX.GD.ZS": {
+      "name": "Current health expenditure",
+      "unit": "% of GDP",
+      "frequency": "annual",
+      "api_url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?date=2018%3A2024&format=json&per_page=20000",
+      "records_received": 1862,
+      "country_observations_kept": 1444,
+      "raw_file": "data/raw/world_bank/SH.XPD.CHEX.GD.ZS_2018_2024.json"
+    }
+  },
+  "processed_file": "data/processed/world_bank_health_indicators_2018_2024.csv",
+  "processed_rows": 6758,
+  "country_count": 243
+}

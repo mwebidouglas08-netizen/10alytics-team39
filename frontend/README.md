@@ -25,15 +25,19 @@ The backend must allow the Vite origin through CORS. The supplied backend branch
 
 ## Backend integration and data contracts
 
-The backend implementation on `origin/feature/healthpulse-backend` currently exposes:
+The integrated backend currently exposes:
 
 | Route | Contract | Use |
 | --- | --- | --- |
 | `GET /` | `{ success, message, data: { service, environment, docs, openapi, health } }` | Service metadata |
 | `GET /api/v1/health` | `{ status: "ok" }` | Connection indicator |
 | `GET /health` | `{ status: "ok" }` | Health route without API prefix |
+| `GET /api/v1/metadata/datasets` | `{ success, message, data: { datasets } }` | Source classification and coverage |
+| `GET /api/v1/analytics/country-indicators` | `{ success, message, data: { dataset_id, classification, frequency, source_metadata, coverage, filters, count, items } }` | Annual World Bank country observations |
 
-There are no analytics, filtering, or prediction endpoints in the committed backend branch yet. The dashboard therefore does not send invented analytics requests. `src/api/client.ts` centralizes the actual health calls and is the place to add typed endpoint methods when those routes are implemented.
+The backend still has no synthetic-panel analytics or prediction endpoint. The frontend keeps those supplied outputs local and calls only the implemented health and World Bank snapshot routes. `src/api/client.ts` is the typed request boundary.
+
+The **Country indicators** page is a separate real-world mode. It reads the annual WDI snapshot over the API, preserves reported years and missing coverage, and explicitly reports API errors instead of falling back to synthetic values. The six operational dashboard views remain clearly marked synthetic.
 
 ### Proposed contracts for Member 2 (not implemented on the backend)
 
@@ -85,7 +89,7 @@ type ProposedPredictionResponse = {
 
 This is a **proposed contract, not a live endpoint or prediction result**. Use the metric names and period labels shown; make unavailable metric values `null`. Set `source_status` from the data actually served, not a constant. Validate `horizon_quarters` on the server and return a clear 4xx for unsupported horizons. The committed snapshot is based on 2024 Q4 and predicts 2025 Q1; never describe it as a current 2026 forecast.
 
-The demo bundle includes `health_performance_clean.csv` (5,936 quarterly observations for 212 fictional regional systems across 32 countries, 2018 Q1–2024 Q4), the country strain/recovery summary and the saved `predictions_next_quarter.json` snapshot. The snapshot forecasts 2025 Q1 from 2024 Q4 with Ridge and is explicitly presented as static synthetic data. Its forecasting horizon is the only bundled horizon. No confidence intervals are supplied. `metrics.json` contains a single holdout evaluation; `extras_metrics.json` contains 18-quarter walk-forward results. Walk-forward Ridge RMSE (5.368 pp) is worse than persistence (4.489 pp), and the UI shows this caveat.
+The demo bundle includes `health_performance_clean.csv` (5,936 quarterly observations for 212 fictional regional systems carrying 32 country labels, 2018 Q1–2024 Q4), the country strain/recovery summary and saved `predictions_next_quarter.json` snapshot. The snapshot forecasts 2025 Q1 from 2024 Q4 with Ridge; it is static historical synthetic data, not a current forecast. No confidence intervals are supplied. The supplied walk-forward summary reports Ridge RMSE (5.368 pp) worse than persistence (4.489 pp). An improved common-fold comparison is available through `python scripts/evaluate_forecasts.py` in the repository root.
 
 Source definitions say the strain score combines ICU occupancy, ED four-hour performance and elective waits relative to the 2018 Q1–2020 Q1 baseline in pre-pandemic standard deviation units. Recovery share is the fraction of peak shock recovered by 2023–24. Efficiency residual compares the 2023–24 outcome score against expected performance from log health spend and beds per 1,000; it is an association, not causality. ICU occupancy is only displayed as reported: staffed capacity and workforce are absent, so the app does not calculate staffed ICU occupancy or workforce availability.
 
@@ -104,6 +108,8 @@ All sample data is fictional and intended for product demonstration, not clinica
 - Evidence-linked decision support prompts from the supplied analysis outputs.
 - CSV export of the selected historical observations or forecast rows.
 - Live backend health status when the configured service is reachable.
+- Separate real-world Country indicators page backed by the World Bank snapshot API, with same-year expenditure/resource scatter comparisons and aligned reporting-year controls.
+- WHO weekly COVID hospital/ICU admissions are acquired and documented as a separate research dataset; they are not occupancy and are not currently charted or served by an observations route.
 
 ## Project layout
 
@@ -120,7 +126,7 @@ src/
 
 ## Current integration limitations
 
-- Analytics and prediction data is a bundled snapshot until the backend publishes those routes.
+- Synthetic-panel analytics and the historical prediction remain bundled snapshots; only World Bank country indicators are served from the backend.
 - Data uses synthetic fictional systems; the dashboard labels it throughout.
 - Workforce availability, staffed ICU capacity and confidence intervals are not available in supplied data.
 - Only the 2025 Q1 forecast snapshot is present; no horizon selector is shown where no other horizon exists.
