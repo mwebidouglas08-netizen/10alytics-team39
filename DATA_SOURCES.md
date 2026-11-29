@@ -28,3 +28,7 @@ Downloaded the WHO [COVID-19 dashboard statistical release](https://data.who.int
 The ICU 7-day admissions field has 13,199 non-null values across 154 of the 240 coded country/area/territory series. Of those 154, 54 had at least one uninterrupted 52-week sequence through 2024; median longest run is 12 weeks. This supports further country-specific admissions research for a subset, but the coverage is too uneven for a defensible global all-country model in this delivery. It is **admissions, not occupancy**, and cannot be joined to the synthetic ICU target. WHO documents changing sources and definitions, delayed retrospective correction, incidental admissions, and variable completeness; analyze each territory independently. The source page lists CC BY 4.0 by default but says third-party materials may have separate terms.
 
 The older OWID COVID repository was not used; it is an archived historical source, not a current data feed.
+
+## WHO Global Health Observatory review
+
+WHO currently documents an [OData API for GHO indicators](https://www.who.int/data/gho/info/gho-odata-api). WHO states that COVID-19 data is not currently provided by the GHO APIs; the dedicated COVID dashboard dataset above is the applicable weekly admissions source. General annual hospital-bed and workforce-density data are already represented in the selected WDI snapshot for this frontend, so a duplicate GHO indicator snapshot was not acquired in this delivery. WHO's legacy Athena API is retired; use current OData/documented data.who.int sources for future acquisition.
