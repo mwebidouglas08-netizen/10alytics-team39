@@ -1,0 +1,213 @@
+system_id,Today (2024 Q4),Half-strength repeat (50% of avg acute shock),Repeat of 2020-21 (avg acute shock),Repeat of 2020-21 peak (worst quarter),system_name,country_name,income_group
+1,78.9,82.94,86.97,89.69,United Kingdom Region 01,United Kingdom,High income
+2,78.1,82.14,86.19,88.72,United Kingdom Region 02,United Kingdom,High income
+3,79.9,84.42,88.94,91.74,United Kingdom Region 03,United Kingdom,High income
+4,81.5,86.0,90.49,93.14,United Kingdom Region 04,United Kingdom,High income
+5,83.2,86.29,89.38,91.61,United Kingdom Region 05,United Kingdom,High income
+6,80.9,85.06,89.22,92.5,United Kingdom Region 06,United Kingdom,High income
+7,84.9,89.18,93.46,96.34,United Kingdom Region 07,United Kingdom,High income
+8,76.5,81.3,86.11,89.76,United Kingdom Region 08,United Kingdom,High income
+9,80.9,85.53,90.16,93.19,United Kingdom Region 09,United Kingdom,High income
+10,80.5,84.78,89.05,92.0,United Kingdom Region 10,United Kingdom,High income
+11,83.7,86.85,89.99,92.51,United Kingdom Region 11,United Kingdom,High income
+12,80.4,84.52,88.63,91.43,United Kingdom Region 12,United Kingdom,High income
+13,64.4,71.65,78.9,84.47,Ireland Region 01,Ireland,High income
+14,69.3,74.48,79.67,85.9,Ireland Region 02,Ireland,High income
+15,66.1,72.81,79.53,82.68,Ireland Region 03,Ireland,High income
+16,67.0,72.22,77.44,81.46,Ireland Region 04,Ireland,High income
+17,68.9,74.75,80.59,85.28,Ireland Region 05,Ireland,High income
+18,65.8,72.71,79.62,83.22,Ireland Region 06,Ireland,High income
+19,64.5,71.29,78.08,81.04,Ireland Region 07,Ireland,High income
+20,72.8,78.47,84.13,86.67,Ireland Region 08,Ireland,High income
+21,69.5,75.48,81.46,83.96,France Region 01,France,High income
+22,75.1,79.69,84.29,87.66,France Region 02,France,High income
+23,80.2,84.31,88.42,90.36,France Region 03,France,High income
+24,75.1,80.47,85.83,89.1,France Region 04,France,High income
+25,78.1,82.77,87.44,92.31,France Region 05,France,High income
+26,79.8,84.01,88.23,92.74,France Region 06,France,High income
+27,79.3,83.78,88.25,90.4,France Region 07,France,High income
+28,73.7,77.89,82.08,86.0,France Region 08,France,High income
+29,81.1,86.61,92.12,94.42,Germany Region 01,Germany,High income
+30,74.9,80.12,85.33,89.23,Germany Region 02,Germany,High income
+31,77.3,83.61,89.92,93.47,Germany Region 03,Germany,High income
+32,78.4,84.01,89.61,93.68,Germany Region 04,Germany,High income
+33,68.0,75.23,82.46,88.19,Germany Region 05,Germany,High income
+34,74.7,81.17,87.63,92.4,Germany Region 06,Germany,High income
+35,76.1,82.23,88.37,91.43,Germany Region 07,Germany,High income
+36,72.5,78.84,85.18,88.03,Germany Region 08,Germany,High income
+37,69.0,77.13,85.27,90.53,Netherlands Region 01,Netherlands,High income
+38,64.1,72.23,80.36,86.52,Netherlands Region 02,Netherlands,High income
+39,68.1,76.17,84.23,90.97,Netherlands Region 03,Netherlands,High income
+40,64.8,73.79,82.78,88.24,Netherlands Region 04,Netherlands,High income
+41,69.9,79.45,89.0,92.77,Netherlands Region 05,Netherlands,High income
+42,77.6,86.04,94.48,97.67,Netherlands Region 06,Netherlands,High income
+43,70.3,78.28,86.26,90.86,Netherlands Region 07,Netherlands,High income
+44,63.3,72.19,81.09,87.46,Netherlands Region 08,Netherlands,High income
+45,80.0,86.4,92.8,95.67,Austria Region 01,Austria,High income
+46,77.4,83.83,90.26,92.94,Austria Region 02,Austria,High income
+47,73.1,80.21,87.33,90.84,Austria Region 03,Austria,High income
+48,78.7,85.24,91.79,95.69,Austria Region 04,Austria,High income
+49,77.7,83.39,89.08,95.73,Austria Region 05,Austria,High income
+50,68.6,75.05,81.5,85.33,Austria Region 06,Austria,High income
+51,72.3,77.86,83.42,88.02,Austria Region 07,Austria,High income
+52,64.2,71.29,78.38,82.4,Austria Region 08,Austria,High income
+53,69.4,74.35,79.29,85.51,Switzerland Region 01,Switzerland,High income
+54,74.8,78.44,82.08,83.88,Switzerland Region 02,Switzerland,High income
+55,70.5,75.18,79.87,83.3,Switzerland Region 03,Switzerland,High income
+56,70.5,73.66,76.82,81.77,Switzerland Region 04,Switzerland,High income
+57,71.7,76.96,82.22,86.23,Switzerland Region 05,Switzerland,High income
+58,71.6,74.2,76.81,82.16,Switzerland Region 06,Switzerland,High income
+59,68.6,71.83,75.06,81.48,Switzerland Region 07,Switzerland,High income
+60,71.0,75.51,80.02,81.46,Switzerland Region 08,Switzerland,High income
+61,79.6,84.15,88.7,91.73,Sweden Region 01,Sweden,High income
+62,76.4,81.07,85.74,87.89,Sweden Region 02,Sweden,High income
+63,64.8,69.27,73.74,77.59,Sweden Region 03,Sweden,High income
+64,75.4,79.79,84.19,86.96,Sweden Region 04,Sweden,High income
+65,74.4,77.87,81.34,84.84,Sweden Region 05,Sweden,High income
+66,73.7,78.56,83.42,87.27,Sweden Region 06,Sweden,High income
+67,73.3,77.44,81.58,85.37,Sweden Region 07,Sweden,High income
+68,78.6,82.35,86.1,89.23,Sweden Region 08,Sweden,High income
+69,72.4,74.51,76.61,79.68,Norway Region 01,Norway,High income
+70,69.5,72.12,74.74,77.74,Norway Region 02,Norway,High income
+71,72.8,76.47,80.14,82.18,Norway Region 03,Norway,High income
+72,72.4,75.49,78.59,81.12,Norway Region 04,Norway,High income
+73,65.4,66.34,67.29,70.56,Norway Region 05,Norway,High income
+74,72.0,75.06,78.13,80.34,Norway Region 06,Norway,High income
+75,65.5,68.68,71.86,74.88,Norway Region 07,Norway,High income
+76,67.8,71.05,74.29,80.81,Norway Region 08,Norway,High income
+77,76.8,81.65,86.5,90.53,Denmark Region 01,Denmark,High income
+78,72.7,76.43,80.15,84.43,Denmark Region 02,Denmark,High income
+79,78.6,83.9,89.21,92.69,Denmark Region 03,Denmark,High income
+80,79.7,84.28,88.87,93.07,Denmark Region 04,Denmark,High income
+81,75.4,80.01,84.63,89.14,Denmark Region 05,Denmark,High income
+82,80.7,84.68,88.65,92.3,Denmark Region 06,Denmark,High income
+83,74.6,78.99,83.39,87.36,Denmark Region 07,Denmark,High income
+84,82.0,85.83,89.66,93.21,Denmark Region 08,Denmark,High income
+85,77.9,81.15,84.41,88.09,Finland Region 01,Finland,High income
+86,78.4,81.43,84.47,87.33,Finland Region 02,Finland,High income
+87,74.6,77.92,81.25,85.17,Finland Region 03,Finland,High income
+88,71.5,75.38,79.26,84.44,Finland Region 04,Finland,High income
+89,82.2,84.04,85.87,89.19,Finland Region 05,Finland,High income
+90,74.5,80.37,86.24,92.91,Finland Region 06,Finland,High income
+91,79.2,83.98,88.76,92.34,Finland Region 07,Finland,High income
+92,80.4,84.75,89.09,93.31,Finland Region 08,Finland,High income
+93,78.1,82.82,87.53,90.93,Spain Region 01,Spain,High income
+94,78.7,83.72,88.73,91.53,Spain Region 02,Spain,High income
+95,80.7,85.14,89.58,92.03,Spain Region 03,Spain,High income
+96,80.2,85.04,89.89,92.16,Spain Region 04,Spain,High income
+97,84.3,88.15,92.0,93.4,Spain Region 05,Spain,High income
+98,81.2,86.45,91.7,93.0,Spain Region 06,Spain,High income
+99,82.8,87.82,92.85,95.3,Spain Region 07,Spain,High income
+100,80.4,85.6,90.8,92.87,Spain Region 08,Spain,High income
+101,77.4,82.07,86.73,90.47,Italy Region 01,Italy,High income
+102,78.2,81.53,84.87,88.03,Italy Region 02,Italy,High income
+103,74.0,77.64,81.27,88.72,Italy Region 03,Italy,High income
+104,71.0,74.42,77.83,82.5,Italy Region 04,Italy,High income
+105,74.6,78.53,82.47,86.5,Italy Region 05,Italy,High income
+106,75.7,79.39,83.08,86.87,Italy Region 06,Italy,High income
+107,79.6,82.39,85.19,88.86,Italy Region 07,Italy,High income
+108,77.6,79.47,81.34,84.28,Italy Region 08,Italy,High income
+109,73.3,77.94,82.59,89.22,United States Region 01,United States,High income
+110,66.5,72.45,78.4,83.33,United States Region 02,United States,High income
+111,73.7,78.79,83.87,87.69,United States Region 03,United States,High income
+112,57.4,63.54,69.68,73.57,United States Region 04,United States,High income
+113,74.6,78.96,83.32,86.37,United States Region 05,United States,High income
+114,64.5,68.14,71.77,77.92,United States Region 06,United States,High income
+115,75.2,79.64,84.08,86.93,United States Region 07,United States,High income
+116,68.1,73.12,78.14,81.56,United States Region 08,United States,High income
+117,68.6,73.76,78.92,84.83,United States Region 09,United States,High income
+118,64.8,69.82,74.83,78.17,United States Region 10,United States,High income
+119,71.6,76.27,80.94,83.74,United States Region 11,United States,High income
+120,65.7,72.37,79.04,83.59,United States Region 12,United States,High income
+121,80.4,86.36,92.31,95.24,Canada Region 01,Canada,High income
+122,68.7,74.96,81.23,87.14,Canada Region 02,Canada,High income
+123,70.9,76.51,82.11,86.61,Canada Region 03,Canada,High income
+124,70.1,76.52,82.94,85.98,Canada Region 04,Canada,High income
+125,72.0,78.33,84.66,88.74,Canada Region 05,Canada,High income
+126,67.6,74.39,81.19,85.66,Canada Region 06,Canada,High income
+127,76.3,80.45,84.6,90.07,Canada Region 07,Canada,High income
+128,75.0,79.56,84.13,87.64,Canada Region 08,Canada,High income
+129,78.4,77.7,77.01,80.62,Australia Region 01,Australia,High income
+130,79.6,80.26,80.92,83.5,Australia Region 02,Australia,High income
+131,75.7,77.11,78.51,83.74,Australia Region 03,Australia,High income
+132,77.9,78.74,79.59,81.39,Australia Region 04,Australia,High income
+133,75.7,75.76,75.82,78.46,Australia Region 05,Australia,High income
+134,75.7,75.94,76.19,78.09,Australia Region 06,Australia,High income
+135,82.0,81.95,81.91,84.62,Australia Region 07,Australia,High income
+136,81.6,81.08,80.56,85.24,Australia Region 08,Australia,High income
+137,77.1,78.96,80.81,84.51,New Zealand Region 01,New Zealand,High income
+138,68.9,69.93,70.97,75.97,New Zealand Region 02,New Zealand,High income
+139,69.5,71.96,74.42,80.82,New Zealand Region 03,New Zealand,High income
+140,73.7,74.96,76.23,80.64,New Zealand Region 04,New Zealand,High income
+141,74.4,76.13,77.87,82.67,New Zealand Region 05,New Zealand,High income
+142,75.7,76.88,78.06,82.26,New Zealand Region 06,New Zealand,High income
+143,79.4,80.63,81.87,84.17,New Zealand Region 07,New Zealand,High income
+144,72.3,74.2,76.09,78.91,New Zealand Region 08,New Zealand,High income
+145,65.8,67.16,68.51,71.71,Japan Region 01,Japan,High income
+146,62.4,65.36,68.32,73.52,Japan Region 02,Japan,High income
+147,62.4,64.39,66.37,71.12,Japan Region 03,Japan,High income
+148,76.2,78.38,80.56,83.92,Japan Region 04,Japan,High income
+149,64.2,65.99,67.79,71.49,Japan Region 05,Japan,High income
+150,63.9,65.92,67.94,69.96,Japan Region 06,Japan,High income
+151,63.8,65.47,67.15,73.53,Japan Region 07,Japan,High income
+152,58.9,60.45,61.99,65.78,Japan Region 08,Japan,High income
+153,73.6,75.33,77.07,81.03,South Korea Region 01,South Korea,High income
+154,75.3,77.34,79.39,81.66,South Korea Region 02,South Korea,High income
+155,81.2,82.65,84.11,87.46,South Korea Region 03,South Korea,High income
+156,77.5,79.96,82.42,83.97,South Korea Region 04,South Korea,High income
+157,75.0,78.12,81.25,83.73,South Korea Region 05,South Korea,High income
+158,76.3,78.41,80.52,83.67,South Korea Region 06,South Korea,High income
+159,75.1,77.98,80.87,83.97,South Korea Region 07,South Korea,High income
+160,74.8,76.4,78.01,81.32,South Korea Region 08,South Korea,High income
+161,73.8,77.79,81.78,84.9,Brazil Region 01,Brazil,Upper middle income
+162,78.7,82.31,85.92,92.53,Brazil Region 02,Brazil,Upper middle income
+163,82.9,85.41,87.92,89.76,Brazil Region 03,Brazil,Upper middle income
+164,78.6,81.9,85.21,87.39,Brazil Region 04,Brazil,Upper middle income
+165,72.3,77.53,82.76,85.64,Mexico Region 01,Mexico,Upper middle income
+166,70.1,75.49,80.88,87.01,Mexico Region 02,Mexico,Upper middle income
+167,63.8,68.56,73.33,76.61,Mexico Region 03,Mexico,Upper middle income
+168,75.9,79.75,83.6,88.27,Mexico Region 04,Mexico,Upper middle income
+169,76.5,82.02,87.55,90.87,Türkiye Region 01,Türkiye,Upper middle income
+170,75.3,80.87,86.44,90.48,Türkiye Region 02,Türkiye,Upper middle income
+171,73.7,78.83,83.97,88.47,Türkiye Region 03,Türkiye,Upper middle income
+172,66.4,71.41,76.42,81.36,Türkiye Region 04,Türkiye,Upper middle income
+173,63.9,65.85,67.8,72.97,China Region 01,China,Upper middle income
+174,66.0,67.41,68.83,71.54,China Region 02,China,Upper middle income
+175,65.9,67.44,68.98,73.13,China Region 03,China,Upper middle income
+176,69.0,71.07,73.14,76.86,China Region 04,China,Upper middle income
+177,74.2,78.18,82.17,85.17,South Africa Region 01,South Africa,Upper middle income
+178,68.5,73.95,79.41,83.89,South Africa Region 02,South Africa,Upper middle income
+179,73.4,79.96,86.52,91.36,South Africa Region 03,South Africa,Upper middle income
+180,75.1,79.16,83.22,88.3,South Africa Region 04,South Africa,Upper middle income
+181,68.0,74.53,81.06,86.01,India Region 01,India,Lower middle income
+182,67.0,74.24,81.47,87.99,India Region 02,India,Lower middle income
+183,65.0,71.08,77.16,85.24,India Region 03,India,Lower middle income
+184,60.1,67.86,75.62,78.4,India Region 04,India,Lower middle income
+185,72.5,80.43,88.36,91.79,Nigeria Region 01,Nigeria,Lower middle income
+186,64.0,74.27,84.54,90.31,Nigeria Region 02,Nigeria,Lower middle income
+187,63.3,72.89,82.49,88.22,Nigeria Region 03,Nigeria,Lower middle income
+188,66.7,75.61,84.52,89.32,Nigeria Region 04,Nigeria,Lower middle income
+189,77.2,84.05,90.89,94.38,Kenya Region 01,Kenya,Lower middle income
+190,71.1,78.28,85.47,88.83,Kenya Region 02,Kenya,Lower middle income
+191,72.9,80.63,88.36,90.94,Kenya Region 03,Kenya,Lower middle income
+192,68.9,75.81,82.72,87.87,Kenya Region 04,Kenya,Lower middle income
+193,50.2,60.55,70.91,80.06,Egypt Region 01,Egypt,Lower middle income
+194,48.4,58.5,68.61,76.36,Egypt Region 02,Egypt,Lower middle income
+195,58.0,67.62,77.23,84.7,Egypt Region 03,Egypt,Lower middle income
+196,50.0,59.64,69.28,78.73,Egypt Region 04,Egypt,Lower middle income
+197,69.3,78.03,86.76,90.52,Ethiopia Region 01,Ethiopia,Low income
+198,61.7,70.92,80.14,83.51,Ethiopia Region 02,Ethiopia,Low income
+199,61.1,69.34,77.59,84.89,Ethiopia Region 03,Ethiopia,Low income
+200,66.7,74.54,82.38,86.48,Ethiopia Region 04,Ethiopia,Low income
+201,56.9,62.5,68.11,76.96,Uganda Region 01,Uganda,Low income
+202,66.6,72.68,78.76,82.38,Uganda Region 02,Uganda,Low income
+203,70.6,74.82,79.05,84.5,Uganda Region 03,Uganda,Low income
+204,63.1,68.11,73.11,75.71,Uganda Region 04,Uganda,Low income
+205,57.9,65.36,72.83,76.71,Malawi Region 01,Malawi,Low income
+206,59.8,67.28,74.77,79.83,Malawi Region 02,Malawi,Low income
+207,64.4,69.5,74.59,82.34,Malawi Region 03,Malawi,Low income
+208,62.7,70.04,77.37,81.99,Malawi Region 04,Malawi,Low income
+209,52.9,60.82,68.73,77.17,Rwanda Region 01,Rwanda,Low income
+210,56.0,63.53,71.06,75.46,Rwanda Region 02,Rwanda,Low income
+211,49.9,58.3,66.69,70.88,Rwanda Region 03,Rwanda,Low income
+212,60.3,69.11,77.91,83.14,Rwanda Region 04,Rwanda,Low income
