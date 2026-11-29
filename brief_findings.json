@@ -1,0 +1,341 @@
+{
+ "elective_2019_vs_2021": {
+  "all_regions_mean_2019": 9.02,
+  "all_regions_mean_2021": 16.98,
+  "median_country_change_weeks": 7.78,
+  "countries_within_2wk_of_median": 13,
+  "of": 32,
+  "outliers_weeks": {
+   "France": 21.6,
+   "Netherlands": 13.7,
+   "Germany": 13.5,
+   "South Africa": 13.4,
+   "T\u00fcrkiye": 12.9,
+   "Malawi": 11.5,
+   "Italy": 11.2,
+   "Brazil": 10.7,
+   "India": 10.7,
+   "Ethiopia": 10.5,
+   "Kenya": 10.1,
+   "Norway": 5.7,
+   "Rwanda": 5.3,
+   "Finland": 4.6,
+   "Australia": 3.3,
+   "China": 2.8,
+   "South Korea": 2.6,
+   "Japan": 2.3,
+   "New Zealand": 1.2
+  },
+  "largest": {
+   "France": 21.6,
+   "Netherlands": 13.7,
+   "Germany": 13.5
+  },
+  "smallest": {
+   "South Korea": 2.6,
+   "Japan": 2.3,
+   "New Zealand": 1.2
+  }
+ },
+ "nordics_germany": [
+  {
+   "country": "Sweden",
+   "wait_2019": 8.86,
+   "peak_wait": 16.38,
+   "peak_quarter": "2021 Q1",
+   "wait_2021Q4": 13.26,
+   "wait_2024Q4": 8.45,
+   "first_quarter_within_10pct_of_2019": "2022 Q3"
+  },
+  {
+   "country": "Norway",
+   "wait_2019": 7.75,
+   "peak_wait": 14.39,
+   "peak_quarter": "2021 Q1",
+   "wait_2021Q4": 12.09,
+   "wait_2024Q4": 7.51,
+   "first_quarter_within_10pct_of_2019": "2022 Q4"
+  },
+  {
+   "country": "Denmark",
+   "wait_2019": 8.78,
+   "peak_wait": 16.32,
+   "peak_quarter": "2021 Q1",
+   "wait_2021Q4": 13.68,
+   "wait_2024Q4": 8.88,
+   "first_quarter_within_10pct_of_2019": "2022 Q3"
+  },
+  {
+   "country": "Finland",
+   "wait_2019": 8.49,
+   "peak_wait": 13.48,
+   "peak_quarter": "2021 Q2",
+   "wait_2021Q4": 12.39,
+   "wait_2024Q4": 8.59,
+   "first_quarter_within_10pct_of_2019": "2022 Q3"
+  },
+  {
+   "country": "Germany",
+   "wait_2019": 8.82,
+   "peak_wait": 24.24,
+   "peak_quarter": "2021 Q1",
+   "wait_2021Q4": 18.5,
+   "wait_2024Q4": 9.05,
+   "first_quarter_within_10pct_of_2019": "2022 Q3"
+  }
+ ],
+ "uk_vs_eu": {
+  "eu_members": [
+   "Austria",
+   "Denmark",
+   "Finland",
+   "France",
+   "Germany",
+   "Ireland",
+   "Italy",
+   "Netherlands",
+   "Spain",
+   "Sweden"
+  ],
+  "wait": [
+   {
+    "year": 2018,
+    "UK": 7.75,
+    "EU_mean": 8.91,
+    "UK_minus_EU": -1.16,
+    "UK_over_EU_pct": -13.01,
+    "UK_vs_own_2019_pct": -0.61,
+    "EU_vs_own_2019_pct": -0.11
+   },
+   {
+    "year": 2019,
+    "UK": 7.8,
+    "EU_mean": 8.92,
+    "UK_minus_EU": -1.12,
+    "UK_over_EU_pct": -12.56,
+    "UK_vs_own_2019_pct": 0.0,
+    "EU_vs_own_2019_pct": 0.0
+   },
+   {
+    "year": 2020,
+    "UK": 11.91,
+    "EU_mean": 13.4,
+    "UK_minus_EU": -1.49,
+    "UK_over_EU_pct": -11.13,
+    "UK_vs_own_2019_pct": 52.81,
+    "EU_vs_own_2019_pct": 50.34
+   },
+   {
+    "year": 2021,
+    "UK": 13.85,
+    "EU_mean": 19.2,
+    "UK_minus_EU": -5.35,
+    "UK_over_EU_pct": -27.88,
+    "UK_vs_own_2019_pct": 77.61,
+    "EU_vs_own_2019_pct": 115.32
+   },
+   {
+    "year": 2022,
+    "UK": 15.08,
+    "EU_mean": 14.89,
+    "UK_minus_EU": 0.19,
+    "UK_over_EU_pct": 1.25,
+    "UK_vs_own_2019_pct": 93.4,
+    "EU_vs_own_2019_pct": 67.01
+   },
+   {
+    "year": 2023,
+    "UK": 15.76,
+    "EU_mean": 12.6,
+    "UK_minus_EU": 3.16,
+    "UK_over_EU_pct": 25.08,
+    "UK_vs_own_2019_pct": 102.14,
+    "EU_vs_own_2019_pct": 41.31
+   },
+   {
+    "year": 2024,
+    "UK": 15.49,
+    "EU_mean": 11.49,
+    "UK_minus_EU": 4.0,
+    "UK_over_EU_pct": 34.84,
+    "UK_vs_own_2019_pct": 98.72,
+    "EU_vs_own_2019_pct": 28.86
+   }
+  ],
+  "spend": [
+   {
+    "year": 2018,
+    "UK": 4295.3,
+    "EU_mean": 4974.8,
+    "UK_minus_EU": -679.5,
+    "UK_over_EU_pct": -13.7
+   },
+   {
+    "year": 2019,
+    "UK": 4437.0,
+    "EU_mean": 5157.0,
+    "UK_minus_EU": -720.0,
+    "UK_over_EU_pct": -14.0
+   },
+   {
+    "year": 2020,
+    "UK": 4605.1,
+    "EU_mean": 5335.8,
+    "UK_minus_EU": -730.6,
+    "UK_over_EU_pct": -13.7
+   },
+   {
+    "year": 2021,
+    "UK": 4773.2,
+    "EU_mean": 5519.4,
+    "UK_minus_EU": -746.2,
+    "UK_over_EU_pct": -13.5
+   },
+   {
+    "year": 2022,
+    "UK": 4925.0,
+    "EU_mean": 5728.6,
+    "UK_minus_EU": -803.6,
+    "UK_over_EU_pct": -14.0
+   },
+   {
+    "year": 2023,
+    "UK": 5126.1,
+    "EU_mean": 5917.7,
+    "UK_minus_EU": -791.6,
+    "UK_over_EU_pct": -13.4
+   },
+   {
+    "year": 2024,
+    "UK": 5306.7,
+    "EU_mean": 6126.4,
+    "UK_minus_EU": -819.7,
+    "UK_over_EU_pct": -13.4
+   }
+  ],
+  "avg_spend_uk": 4781,
+  "avg_spend_eu": 5537,
+  "uk_spend_rank_among_11": 9
+ },
+ "ed_respiratory": {
+  "ed_pre_mean": 81.1,
+  "ed_lowest_quarter": "2022 Q3",
+  "ed_lowest_value": 64.6,
+  "biggest_one_quarter_fall_into": "2021 Q4",
+  "biggest_fall_pp": -4.6,
+  "resp_pre_mean": 8.88,
+  "resp_peak_quarter": "2021 Q1",
+  "resp_peak_value": 11.2,
+  "resp_back_within_5pct_of_pre": "2022 Q2",
+  "resp_by_phase": {
+   "Pre-Pandemic": 8.88,
+   "Acute Pandemic": 10.69,
+   "Recovery": 9.38,
+   "Post-Pandemic": 8.86
+  }
+ },
+ "disease_trends": {
+  "cardiovascular_prevalence_pct": {
+   "African Region": {
+    "2018": 2.59,
+    "2024": 3.43,
+    "change_pp": 0.84,
+    "slope_pp_per_year": 0.14
+   },
+   "Eastern Mediterranean Region": {
+    "2018": 6.06,
+    "2024": 6.86,
+    "change_pp": 0.8,
+    "slope_pp_per_year": 0.134
+   },
+   "European Region": {
+    "2018": 10.17,
+    "2024": 11.08,
+    "change_pp": 0.9,
+    "slope_pp_per_year": 0.15
+   },
+   "Region of the Americas": {
+    "2018": 7.34,
+    "2024": 8.21,
+    "change_pp": 0.87,
+    "slope_pp_per_year": 0.145
+   },
+   "South-East Asia Region": {
+    "2018": 4.45,
+    "2024": 5.6,
+    "change_pp": 1.15,
+    "slope_pp_per_year": 0.192
+   },
+   "Western Pacific Region": {
+    "2018": 8.76,
+    "2024": 9.59,
+    "change_pp": 0.83,
+    "slope_pp_per_year": 0.144
+   }
+  },
+  "diabetes_prevalence_pct": {
+   "African Region": {
+    "2018": 4.44,
+    "2024": 5.18,
+    "change_pp": 0.74,
+    "slope_pp_per_year": 0.124
+   },
+   "Eastern Mediterranean Region": {
+    "2018": 20.82,
+    "2024": 21.48,
+    "change_pp": 0.66,
+    "slope_pp_per_year": 0.116
+   },
+   "European Region": {
+    "2018": 6.45,
+    "2024": 7.14,
+    "change_pp": 0.69,
+    "slope_pp_per_year": 0.118
+   },
+   "Region of the Americas": {
+    "2018": 11.08,
+    "2024": 11.83,
+    "change_pp": 0.75,
+    "slope_pp_per_year": 0.125
+   },
+   "South-East Asia Region": {
+    "2018": 9.72,
+    "2024": 10.49,
+    "change_pp": 0.77,
+    "slope_pp_per_year": 0.127
+   },
+   "Western Pacific Region": {
+    "2018": 7.37,
+    "2024": 8.09,
+    "change_pp": 0.72,
+    "slope_pp_per_year": 0.124
+   }
+  },
+  "cancer": {
+   "High income": {
+    "2018": 664.4,
+    "2020": 672.0,
+    "2024": 688.3,
+    "change_2018_2024_pct": 3.6
+   },
+   "Upper middle income": {
+    "2018": 239.0,
+    "2020": 243.9,
+    "2024": 254.3,
+    "change_2018_2024_pct": 6.4
+   },
+   "Lower middle income": {
+    "2018": 86.3,
+    "2020": 87.1,
+    "2024": 89.9,
+    "change_2018_2024_pct": 4.3
+   },
+   "Low income": {
+    "2018": 77.1,
+    "2020": 74.0,
+    "2024": 68.4,
+    "change_2018_2024_pct": -11.3
+   }
+  }
+ }
+}
