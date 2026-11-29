@@ -1,0 +1,26 @@
+cut,x,y,spearman_rho,p_value,n,reading
+"32 countries, 2023-24 levels",spend,wait,-0.568,0.0007,32,moderate
+"32 countries, 2023-24 levels",spend,los,0.345,0.0534,32,weak
+"32 countries, 2023-24 levels",spend,ed,0.547,0.0012,32,moderate
+"32 countries, 2023-24 levels",spend,readmit,-0.048,0.7941,32,no meaningful link
+"32 countries, 2023-24 levels",wait,los,-0.188,0.3017,32,no meaningful link
+"32 countries, 2023-24 levels",wait,ed,-0.228,0.2094,32,weak
+"32 countries, 2023-24 levels",los,readmit,0.205,0.2597,32,weak
+"32 countries, 2023-24 levels",beds,wait,-0.279,0.1216,32,weak
+"32 countries, 2023-24 levels",beds,icu,0.441,0.0115,32,moderate
+"212 regions, pre-pandemic levels",spend,wait,-0.543,0.0,212,moderate
+"212 regions, pre-pandemic levels",spend,los,0.052,0.4481,212,no meaningful link
+"212 regions, pre-pandemic levels",spend,ed,0.362,0.0,212,weak
+"212 regions, pre-pandemic levels",spend,readmit,-0.063,0.3587,212,no meaningful link
+"212 regions, pre-pandemic levels",wait,los,0.048,0.4881,212,no meaningful link
+"212 regions, pre-pandemic levels",wait,ed,-0.252,0.0002,212,weak
+"212 regions, pre-pandemic levels",los,readmit,0.138,0.0449,212,no meaningful link
+"212 regions, pre-pandemic levels",beds,wait,-0.054,0.431,212,no meaningful link
+"212 regions, pre-pandemic levels",beds,icu,0.205,0.0027,212,weak
+"212 regions, change acute minus pre",spend,wait,-0.164,0.0169,212,no meaningful link
+"212 regions, change acute minus pre",spend,los,-0.006,0.9317,212,no meaningful link
+"212 regions, change acute minus pre",spend,ed,0.129,0.06,212,no meaningful link
+"212 regions, change acute minus pre",spend,readmit,0.071,0.3013,212,no meaningful link
+"212 regions, change acute minus pre",wait,los,-0.002,0.9807,212,no meaningful link
+"212 regions, change acute minus pre",wait,ed,0.11,0.1087,212,no meaningful link
+"212 regions, change acute minus pre",los,readmit,0.0,0.9952,212,no meaningful link
