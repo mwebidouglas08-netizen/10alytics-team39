@@ -73,3 +73,6 @@ Each region's own observed 2020-21 shock is added to its 2024 Q4 occupancy (a sc
 - The models add little over carrying this quarter's value forward.
 - The test period is mostly calm post-pandemic quarters.
 - The dataset has no supply or waste columns, and the workforce table was not available.
+
+- | `country_strain_recovery.csv`, `region_strain_recovery.csv`, `country_efficiency.csv`, `spending_wait_los_links.csv` | Strain, recovery, efficiency and link results |
+| `analytics_summary.json`, `recommendations_by_band.json` | Ready-made content for the backend analytics endpoints and the frontend alerts screen |
