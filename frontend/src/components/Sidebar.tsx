@@ -1,10 +1,10 @@
-import { Activity, LayoutDashboard, HeartPulse, BedDouble, Globe2, Sparkles, Lightbulb, ChevronLeft, Menu, Earth } from 'lucide-react'
+import { Activity, LayoutDashboard, HeartPulse, BedDouble, Globe2, Sparkles, Lightbulb, ChevronLeft, Menu, Earth, Stethoscope } from 'lucide-react'
 import type { PageKey } from '../types'
 const items: {id:PageKey;label:string;icon:typeof Activity}[] = [
   {id:'overview',label:'Global overview',icon:LayoutDashboard},{id:'resilience',label:'System resilience',icon:HeartPulse},
   {id:'capacity',label:'Capacity & workforce',icon:BedDouble},{id:'comparison',label:'Country comparison',icon:Globe2},
   {id:'predictions',label:'AI predictions',icon:Sparkles},{id:'insights',label:'Decision support',icon:Lightbulb},
-  {id:'realdata',label:'Country indicators',icon:Earth},
+  {id:'realdata',label:'Country indicators',icon:Earth},{id:'admissions',label:'WHO admissions',icon:Stethoscope},
 ]
 export const pageTitles:Record<PageKey,string> = Object.fromEntries(items.map(i=>[i.id,i.label])) as Record<PageKey,string>
 export default function Sidebar({page,onChange,collapsed,onToggle}:{page:PageKey;onChange:(p:PageKey)=>void;collapsed:boolean;onToggle:()=>void}) {

@@ -1,6 +1,6 @@
 # HealthPulse AI frontend
 
-Responsive React, TypeScript and Vite dashboard for the 10Alytics Global Hackathon 2026. The app reads the committed synthetic analytics outputs for its demo views and checks the live FastAPI root and health routes for backend connectivity.
+Responsive React, TypeScript and Vite dashboard for the 10Alytics Global Hackathon 2026. Synthetic analytics, historical prediction artifacts and real-world country indicators are served through the FastAPI API; no synthetic data files are bundled in the frontend build.
 
 ## Run locally
 
@@ -11,21 +11,26 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Vite prints the local URL (normally `http://localhost:5173`). For a production build, run `npm run build`; preview it with `npm run preview`.
+Run the backend in a second terminal from the repository root (commands below). Vite prints the frontend URL (normally `http://localhost:5173`). For phone testing on the same network, open the Vite machine's LAN IP on port `5173`; the dev server binds to `0.0.0.0` and proxies API requests back to FastAPI on the same machine. For a production build, run `npm run build`; preview it with `npm run preview`.
 
 ## Configuration
 
-Set `VITE_API_BASE_URL` in `frontend/.env` to the backend origin, without an API path suffix. The default is `http://localhost:8000`.
+For local development, leave `VITE_API_BASE_URL` blank. Vite proxies `/api/*` to `VITE_API_PROXY_TARGET`, which defaults to `http://127.0.0.1:8000`. This avoids browser CORS and device-localhost problems. For a separately hosted frontend, set `VITE_API_BASE_URL` to a backend origin reachable from the user's browser, without an API path suffix; the backend must allow that frontend origin through CORS. For same-origin production hosting behind a reverse proxy, keep it blank and route `/api/*` to FastAPI.
 
 ```env
-VITE_API_BASE_URL=http://localhost:8000
+VITE_API_BASE_URL=
+VITE_API_PROXY_TARGET=http://127.0.0.1:8000
 ```
 
-The backend must allow the Vite origin through CORS. The supplied backend branch currently permits `http://localhost:5173`.
+Start FastAPI from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
 
 ## Backend integration and data contracts
 
-The integrated backend currently exposes:
+The integrated backend exposes:
 
 | Route | Contract | Use |
 | --- | --- | --- |
@@ -34,60 +39,16 @@ The integrated backend currently exposes:
 | `GET /health` | `{ status: "ok" }` | Health route without API prefix |
 | `GET /api/v1/metadata/datasets` | `{ success, message, data: { datasets } }` | Source classification and coverage |
 | `GET /api/v1/analytics/country-indicators` | `{ success, message, data: { dataset_id, classification, frequency, source_metadata, coverage, filters, count, items } }` | Annual World Bank country observations |
+| `GET /api/v1/analytics/observations` | Filtered/paginated synthetic quarterly rows with source and coverage metadata | Global, resilience and capacity views |
+| `GET /api/v1/analytics/country-comparison` | Existing country summary definitions and values | Country comparison and overview |
+| `GET /api/v1/analytics/decision-support` | Committed risk-band prompt wording | Evidence-led decision support |
+| `GET /api/v1/predictions/icu` | Historical 2025 Q1 forecast and evaluation artifacts | Synthetic historical prediction view |
+| `GET /api/v1/analytics/who-admissions/countries` | Countries present in WHO snapshot | WHO admissions selector |
+| `GET /api/v1/analytics/who-admissions` | Country-filtered weekly reported admissions, retaining null weeks | WHO admissions view |
 
-The backend still has no synthetic-panel analytics or prediction endpoint. The frontend keeps those supplied outputs local and calls only the implemented health and World Bank snapshot routes. `src/api/client.ts` is the typed request boundary.
+`src/api/client.ts` is the typed request boundary. The frontend has no bundled operational CSV or synthetic forecast/summary JSON; these versioned files remain in the repository and FastAPI reads them as the source of truth. The prediction endpoint serves the historical 2024 Q4 → 2025 Q1 artifact only. It does not run a live model or produce a current forecast.
 
-The **Country indicators** page is a separate real-world mode. It reads the annual WDI snapshot over the API, preserves reported years and missing coverage, and explicitly reports API errors instead of falling back to synthetic values. The six operational dashboard views remain clearly marked synthetic.
-
-### Proposed contracts for Member 2 (not implemented on the backend)
-
-All proposed analytics routes should use the existing common envelope `{ "success": true, "message": "...", "data": { ... } }`. Keep the current health route's raw `{ "status": "ok" }` response as-is.
-
-`GET /api/v1/analytics/observations?country_name=Kenya&start_year=2018&end_year=2024&page=1&page_size=500` should return `{ success, message, data: { items, total, page, page_size } }`. Each item should match the source row fields used by the dashboard: `country_name`, `system_id`, `system_name`, `year`, `quarter`, `year_quarter`, `pandemic_phase`, `icu_occupancy_pct`, `ed_4hr_pct`, `elective_wait_weeks`, `beds_per_1000`, `health_spend_per_capita_usd`, `respiratory_illness_pct`, `excess_mortality_per_100k`, `avg_length_of_stay_days`, `readmission_30d_pct`, and `population_millions`. `country_name` and year bounds should be optional; return empty `items` and `total: 0` for valid filters with no rows.
-
-`GET /api/v1/analytics/country-comparison` should return `{ success, message, data: { definitions, items } }`. Each item should include `country_name`, `who_region`, `income_group`, `strain_score`, `recovery_share`, `recovery_status`, `strain_rank`, `recovery_rank`, `efficiency_residual`, `spend_post`, `beds_post`, and the ICU, ED and elective-wait pre/worst/post values. Include the method definitions and periods with the response so rankings retain their source methodology (strain against the 2018 Q1–2020 Q1 baseline; recovery measured through 2023–24; efficiency residual for 2023–24).
-
-`GET /api/v1/predictions/icu?horizon_quarters=1&country_name=Kenya&system_id=17` should return this proposed shape:
-
-```ts
-type MetricSet = {
-  test_period_start_quarter: string | null
-  mae_pp: number | null
-  rmse_pp: number | null
-  r2: number | null
-}
-
-type ProposedPredictionResponse = {
-  success: true
-  message: string
-  data: {
-    model: string
-    source_status: { synthetic: boolean; source_label: string; data_as_of_quarter: string | null }
-    based_on_quarter: string
-    forecast_quarter: string
-    horizon_quarters: number
-    risk_band_rule: { normal_max_pct: 75; elevated_max_pct: 85 }
-    evaluation: {
-      holdout: MetricSet | null
-      walk_forward: { folds: number | null; mean_mae_pp: number | null; mean_rmse_pp: number | null } | null
-      persistence: { mean_mae_pp: number | null; mean_rmse_pp: number | null } | null
-    }
-    items: Array<{
-      system_id: number
-      system_name: string
-      country_name: string
-      based_on_quarter: string
-      forecast_quarter: string
-      latest_icu_occupancy_pct: number
-      predicted_icu_occupancy_pct: number
-      risk_band: 'normal' | 'elevated' | 'high'
-      confidence_interval: { lower_pct: number; upper_pct: number } | null
-    }>
-  }
-}
-```
-
-This is a **proposed contract, not a live endpoint or prediction result**. Use the metric names and period labels shown; make unavailable metric values `null`. Set `source_status` from the data actually served, not a constant. Validate `horizon_quarters` on the server and return a clear 4xx for unsupported horizons. The committed snapshot is based on 2024 Q4 and predicts 2025 Q1; never describe it as a current 2026 forecast.
+The **Country indicators** page is a separate real-world mode. It reads the annual WDI snapshot over the API and preserves reporting gaps. **WHO admissions** is another separate real-world page with a country filter, weekly date range, admissions measure selector, gap-aware chart and CSV export. Admission counts are not occupancy and do not feed the synthetic prediction.
 
 The demo bundle includes `health_performance_clean.csv` (5,936 quarterly observations for 212 fictional regional systems carrying 32 country labels, 2018 Q1–2024 Q4), the country strain/recovery summary and saved `predictions_next_quarter.json` snapshot. The snapshot forecasts 2025 Q1 from 2024 Q4 with Ridge; it is static historical synthetic data, not a current forecast. No confidence intervals are supplied. The supplied walk-forward summary reports Ridge RMSE (5.368 pp) worse than persistence (4.489 pp). An improved common-fold comparison is available through `python scripts/evaluate_forecasts.py` in the repository root.
 
@@ -104,12 +65,14 @@ All sample data is fictional and intended for product demonstration, not clinica
 - System resilience phase analysis with explicit data coverage.
 - Capacity indicators and transparent staffing-data limitations.
 - Country comparison with strain, recovery and efficiency metrics.
-- Regional forecast snapshot, risk bands and supplied model metrics.
+- Country comparison CSV export of the displayed summary rows.
+- Historical prediction snapshot, risk bands and supplied holdout/walk-forward metrics.
 - Evidence-linked decision support prompts from the supplied analysis outputs.
-- CSV export of the selected historical observations or forecast rows.
-- Live backend health status when the configured service is reachable.
+- CSV export of selected historical observations, forecast rows, country comparison and WHO admissions.
+- Live backend health status, retryable API errors and connection-specific startup guidance.
 - Separate real-world Country indicators page backed by the World Bank snapshot API, with same-year expenditure/resource scatter comparisons and aligned reporting-year controls.
-- WHO weekly COVID hospital/ICU admissions are acquired and documented as a separate research dataset; they are not occupancy and are not currently charted or served by an observations route.
+- WHO weekly COVID hospital/ICU admissions are charted by country as admissions, with null reporting weeks retained as gaps.
+- Mobile navigation uses a slide-in drawer; chart, table and filter layouts reflow for narrow screens.
 
 ## Project layout
 
@@ -117,16 +80,17 @@ All sample data is fictional and intended for product demonstration, not clinica
 src/
   api/          typed FastAPI client
   components/   navigation and shared chart card
-  data/         bundled, committed synthetic data sources
   hooks/        backend connection state
   pages/        dashboard sections and layouts
   types/        response and domain interfaces
-  utils/        CSV parsing
+  utils/        shared utilities
 ```
 
 ## Current integration limitations
 
-- Synthetic-panel analytics and the historical prediction remain bundled snapshots; only World Bank country indicators are served from the backend.
+- API service routes read committed snapshots; the backend does not train or load a model for live inference.
+- Original synthetic generation input tables were not found in the reachable repository branches. The committed cleaned panel is the supported source of synthetic dashboard observations.
 - Data uses synthetic fictional systems; the dashboard labels it throughout.
 - Workforce availability, staffed ICU capacity and confidence intervals are not available in supplied data.
 - Only the 2025 Q1 forecast snapshot is present; no horizon selector is shown where no other horizon exists.
+- WHO admission reporting is uneven and null weekly observations are retained as gaps. Admissions are not occupancy or staffed capacity.

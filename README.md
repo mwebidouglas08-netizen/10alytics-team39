@@ -4,13 +4,15 @@ HealthPulse AI is a healthcare analytics and decision-support demonstration for 
 
 ## Project status
 
-- The frontend contains six synthetic operational views plus a separate real-world Country Indicators view.
-- The FastAPI application exposes service metadata, health checks, dataset metadata and the World Bank country-indicator endpoint. Synthetic-panel analytics and prediction routes are not implemented.
+- The frontend contains six synthetic operational views plus separate World Bank country-indicator and WHO weekly admissions views.
+- FastAPI serves the committed synthetic panel and summary artifacts, historical prediction/evaluation outputs, World Bank country indicators and WHO admissions observations.
 - The regional operational dataset is synthetic: 5,936 quarterly observations for 212 fictional systems carrying 32 country labels from 2018 Q1 through 2024 Q4.
 - The saved Q1 2025 prediction output is a historical demonstration snapshot, not a current forecast.
 - Real-world country indicators are a separate annual data mode; synthetic regional values are never represented as country observations.
 
 ## Run locally
+
+Start the backend and frontend in separate terminals. The frontend dev server proxies API calls to the local backend; when testing on a phone, use the computer's LAN IP and keep both devices on the same network.
 
 Backend (Python 3.12+):
 
@@ -42,7 +44,7 @@ python scripts/validate_ridge_snapshot.py
 python -m pytest -q
 ```
 
-Set `VITE_API_BASE_URL` in `frontend/.env` when the API is not at `http://localhost:8000`.
+Leave `VITE_API_BASE_URL` blank for local Vite proxying and same-origin production hosting. For a separately hosted frontend, set it to a backend origin reachable from the browser; configure the backend's `CORS_ORIGINS` to allow the frontend origin.
 
 ## Documentation
 
@@ -56,4 +58,4 @@ Set `VITE_API_BASE_URL` in `frontend/.env` when the API is not at `http://localh
 
 ## Safety and interpretation
 
-The dashboard supports exploratory operational analysis only. Synthetic operational values are not observed health-system facts. National World Bank indicators are annual and country-level, so they cannot be joined to fictional quarterly regions or used as ICU occupancy inputs. Correlations do not establish causality. ICU staffing denominators, reliable workforce availability, and a model-backed current forecast are not available in this repository.
+The dashboard supports exploratory operational analysis only. Synthetic operational values are not observed health-system facts. National World Bank indicators are annual and country-level, while WHO COVID admissions are weekly counts; neither is joined to fictional quarterly regions or used as ICU occupancy input. Correlations do not establish causality. ICU staffing denominators, reliable workforce availability and a model-backed current forecast are not available in this repository. The API's prediction route serves only the historical 2025 Q1 demonstration snapshot.
