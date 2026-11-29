@@ -7,6 +7,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import ORJSONResponse
 
+from app.schemas.common import ok
+
 from app.config import get_settings
 from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware, add_exception_handlers
@@ -44,6 +46,21 @@ app.add_middleware(
 )
 
 add_exception_handlers(app)
+
+
+@app.get("/", tags=["Root"])
+def root():
+    return ok(
+        "HealthPulse AI Backend is running",
+        data={
+            "service": settings.app_name,
+            "environment": settings.app_env,
+            "docs": "/docs",
+            "openapi": "/openapi.json",
+            "health": "/api/v1/health",
+        },
+    )
+
 
 app.include_router(health_router)
 app.include_router(health_router, prefix=settings.api_v1_prefix)
