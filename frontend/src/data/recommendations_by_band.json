@@ -1,0 +1,42 @@
+{
+  "note": "Wording for the alerts and recommendations screens. Bands apply to predicted next-quarter ICU occupancy (%). Synthetic data; the model adds little over current occupancy, so these are planning prompts, not instructions. Associations are not causes.",
+  "bands": {
+    "normal": {
+      "rule": "predicted ICU occupancy 75% or below",
+      "label": "Normal",
+      "colour": "green",
+      "message": "Predicted ICU occupancy is within the usual pre-pandemic range (about 72% on average).",
+      "recommendations": [
+        "Keep monitoring respiratory illness rates, the strongest early signal of ICU demand in this data (r = 0.59).",
+        "Use the quiet period to review surge plans and staffing rotas."
+      ]
+    },
+    "elevated": {
+      "rule": "predicted ICU occupancy above 75% and up to 85%",
+      "label": "Elevated",
+      "colour": "amber",
+      "message": "Predicted ICU occupancy is above the usual range. A further rise of a few points would reach the level seen at the 2021 peak (84% on average).",
+      "recommendations": [
+        "Check current occupancy and respiratory illness rates before acting; forecasts add little over current figures.",
+        "Review ICU bed availability and transfer arrangements with neighbouring regions.",
+        "Watch emergency department 4-hour performance and elective waits, which stayed worse than before the pandemic in 2023-24."
+      ]
+    },
+    "high": {
+      "rule": "predicted ICU occupancy above 85%",
+      "label": "High",
+      "colour": "red",
+      "message": "Predicted ICU occupancy is at or above the average level of the 2021 peak.",
+      "recommendations": [
+        "Confirm with current occupancy data, then activate surge plans for ICU capacity.",
+        "Prepare to defer some elective work if occupancy keeps rising; elective waits were slow to recover after the last shock.",
+        "Escalate to the regional health authority for support or patient transfer."
+      ]
+    }
+  },
+  "strategic_notes": [
+    "Most countries recovered ICU occupancy by 2023-24, but emergency department 4-hour performance and elective waits had not returned to pre-pandemic levels.",
+    "Higher health spending is linked to shorter elective waits and better ED performance, but not to length of stay.",
+    "Workforce measures are not included: the workforce table was not supplied."
+  ]
+}
