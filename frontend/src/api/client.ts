@@ -1,9 +1,26 @@
 import type { ApiEnvelope, ApiHealth, ApiRoot, CountryIndicatorsResponse, CountryComparisonData, DecisionPrompts, PredictionData, SyntheticObservationsData, WhoAdmissionsData, WhoCountry } from '../types'
 
-// Empty means same-origin. Vite proxies /api to FastAPI during local development,
-// which also lets phones reach the backend through the developer machine's LAN IP.
-const base = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+// Same-origin URLs must remain relative so Vite's local API proxy can handle them.
+const configuredBase = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+const proxyTarget = (import.meta.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000').trim().replace(/\/+$/, '')
+const base = (() => {
+  if (!configuredBase) return ''
+  try {
+    return new URL(configuredBase, window.location.origin).origin === window.location.origin ? '' : configuredBase
+  } catch {
+    return configuredBase
+  }
+})()
 export const apiBaseUrl = base
+
+function connectionError() {
+  const endpoint = base || (import.meta.env.DEV ? proxyTarget : '')
+  const target = endpoint ? ` at ${endpoint}` : ''
+  const guidance = import.meta.env.DEV && !base
+    ? 'Start FastAPI from the repository root using the command in frontend/README.md, then retry.'
+    : 'Check that the API service and its proxy are available.'
+  return new Error(`Could not connect to the HealthPulse API${target}. ${guidance}`)
+}
 
 async function get<T>(path: string): Promise<T> {
   let response: Response
@@ -13,21 +30,29 @@ async function get<T>(path: string): Promise<T> {
       signal: AbortSignal.timeout(20000),
     })
   } catch (error) {
-    const target = base || (typeof window === 'undefined' ? 'the current origin' : window.location.origin)
     if (error instanceof DOMException && error.name === 'TimeoutError') {
-      throw new Error(`The HealthPulse API at ${target} took too long to respond. Check that the backend is running and try again.`)
+      throw new Error('HealthPulse data is taking longer than expected. Please try again shortly.')
     }
     if (error instanceof TypeError) {
-      throw new Error(`Could not connect to the HealthPulse API at ${target}. For local development, start FastAPI from the repository root with ".venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000". If this is a deployed frontend, set VITE_API_BASE_URL to a backend URL reachable from this browser.`)
+      throw connectionError()
     }
     throw error
   }
+  if (response.status === 502 || response.status === 504) throw connectionError()
+  if (response.status === 500 && !base && !(await response.clone().text()).trim()) throw connectionError()
   if (!response.ok) {
-    let detail = `Backend returned ${response.status}`
+    let detail = `HealthPulse data could not be loaded (${response.status}). Please try again.`
     try { const body = await response.json(); detail = typeof body.detail === 'string' ? body.detail : detail } catch { /* response has no JSON detail */ }
     throw new Error(detail)
   }
-  return response.json() as Promise<T>
+  try {
+    return await response.json() as T
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error('The HealthPulse API returned a non-JSON response. Check that /api requests are routed to FastAPI.')
+    }
+    throw error
+  }
 }
 
 function query(params: Record<string, string | number | undefined>) {

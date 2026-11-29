@@ -11,7 +11,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Run the backend in a second terminal from the repository root (commands below). Vite prints the frontend URL (normally `http://localhost:5173`). For phone testing on the same network, open the Vite machine's LAN IP on port `5173`; the dev server binds to `0.0.0.0` and proxies API requests back to FastAPI on the same machine. For a production build, run `npm run build`; preview it with `npm run preview`.
+Start the backend in a second terminal from the repository root before opening the dashboard (commands below). Vite prints the frontend URL (normally `http://localhost:5173`). Both the development server and local production preview proxy `/api/*` to FastAPI. For phone testing on the same network, open the Vite machine's LAN IP; API requests are proxied back to FastAPI on the developer machine. For a production build, run `npm run build`; preview it with `npm run preview`.
 
 ## Configuration
 
@@ -61,7 +61,7 @@ All sample data is fictional and intended for product demonstration, not clinica
 ## Features
 
 - Global overview with responsive KPIs, quarterly trends, resilience summary and forecast preview.
-- Country filter and inclusive start/end year selectors drive historical charts and the observation count.
+- Country filter and inclusive start/end year selectors drive historical charts and dynamically reported country/system coverage.
 - System resilience phase analysis with explicit data coverage.
 - Capacity indicators and transparent staffing-data limitations.
 - Country comparison with strain, recovery and efficiency metrics.
@@ -69,10 +69,11 @@ All sample data is fictional and intended for product demonstration, not clinica
 - Historical prediction snapshot, risk bands and supplied holdout/walk-forward metrics.
 - Evidence-linked decision support prompts from the supplied analysis outputs.
 - CSV export of selected historical observations, forecast rows, country comparison and WHO admissions.
-- Live backend health status, retryable API errors and connection-specific startup guidance.
+- Live backend health status, independently retryable analytics requests and connection-specific startup guidance. Real-world WHO and World Bank views remain accessible if synthetic scenario endpoints are unavailable.
 - Separate real-world Country indicators page backed by the World Bank snapshot API, with same-year expenditure/resource scatter comparisons and aligned reporting-year controls.
 - WHO weekly COVID hospital/ICU admissions are charted by country as admissions, with null reporting weeks retained as gaps.
-- Mobile navigation uses a slide-in drawer; chart, table and filter layouts reflow for narrow screens.
+- Desktop navigation can be collapsed and reopened; mobile navigation uses a slide-in drawer. Chart, table and filter layouts reflow for narrow screens.
+- Evidence-led visual design separates synthetic scenarios from real-world sources, highlights source limitations and supports keyboard-visible focus.
 
 ## Project layout
 
